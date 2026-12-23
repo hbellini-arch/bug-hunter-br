@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download do Guia PDF · Bug Hunter Br</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'acid-dark': '#3C3906',
+        'acid-olive': '#7A7A0D',
+        'acid-mid': '#B9B812',
+        'acid-bright': '#FFFE34',
+        'acid-pale': '#FFFF8D',
+        'telegram-bg': '#1D4ED8',
+        'on-telegram-bg': '#FFFFFF',
+        'alert-bg': '#450A0A',
+        'on-alert-bg': '#FECACA',
+        'alert-border': '#991B1B',
+        'light-primary': '#626200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B9B812',
+        'light-on-primary-container': '#1E1C00',
+        'light-secondary': '#616127',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E39B',
+        'light-on-secondary-container': '#1E1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFADE',
+        'light-on-background': '#1E1C00',
+        'light-surface': '#FFFADE',
+        'light-surface-container-low': '#FDF6B1',
+        'light-surface-container': '#F7F0AC',
+        'light-surface-container-high': '#F1EBA7',
+        'light-on-surface': '#1E1C00',
+        'light-on-surface-variant': '#484834',
+        'light-outline': '#797862',
+        'light-outline-variant': '#CAC7AE',
+        'dark-primary': '#D5D435',
+        'dark-on-primary': '#1E1C00',
+        'dark-primary-container': '#B9B812',
+        'dark-on-primary-container': '#161400',
+        'dark-secondary': '#CCCA84',
+        'dark-on-secondary': '#1E1C00',
+        'dark-secondary-container': '#4C4B13',
+        'dark-on-secondary-container': '#EBE5A2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161400',
+        'dark-on-background': '#EBE5A2',
+        'dark-surface': '#161400',
+        'dark-surface-container-low': '#1E1C00',
+        'dark-surface-container': '#232000',
+        'dark-surface-container-high': '#2E2B00',
+        'dark-on-surface': '#EBE5A2',
+        'dark-on-surface-variant': '#CAC7AE',
+        'dark-outline': '#93927B',
+        'dark-outline-variant': '#484834',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Special Elite"', 'sans-serif'],
+        'headline': ['"Special Elite"', 'sans-serif'],
+        'title': ['"PT Mono"', 'sans-serif'],
+        'body': ['"Agdasima"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Agdasima&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Terminal Bar / Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../index.html" class="flex items-center gap-gutter-md min-w-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright rounded">
+          <div class="w-12 h-12 shrink-0 rounded border border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs flex items-center justify-center">
+            <pre aria-label="B em arte ANSI Shadow" class="font-bold select-none whitespace-pre leading-none tracking-normal text-[6px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗ 
+██╔══██╗
+██████╔╝
+██╔══██╗
+██████╔╝
+╚═════╝ </pre>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">BUG_HUNTER_BR</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">~/guia-educacional/pt-br/download</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden sm:flex items-center gap-gutter-lg">
+          <a href="#download" aria-current="page" class="font-label text-label-md text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" class="sm:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright hover:border-acid-bright transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden sm:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="#download" aria-current="page" class="font-label text-label-md py-gutter-xs text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+      <!-- Pixel Art Skull Emblem -->
+      <div class="flex justify-center">
+        <div class="w-40 h-40 md:w-48 md:h-48 flex items-center justify-center">
+          <img src="../images/caveira.png">
+        </div>
+      </div>
+
+      <!-- Seção: Download dos 3 guias -->
+      <section id="download" aria-labelledby="download-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./download --guias</span>
+          <h2 id="download-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-pale text-balance" data-design-text-token="headline-lg">Download dos 3 guias em PDF</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Sequência completa em português (PT-BR), com acesso direto e gratuito no Google Drive.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Parte 1: Fundamentos -->
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-acid-mid transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-acid-bright shrink-0" aria-hidden="true">menu_book</span>
+                  <h3 class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">Parte 1 · Fundamentos</h3>
+                </div>
+                <span class="font-label text-label-md text-acid-mid shrink-0" data-design-text-token="label-md">48 págs</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Do primeiro bug à prática segura: conceitos básicos, laboratório local, IDOR, XSS, controle de acesso e modelo de relatório.
+              </p>
+            </div>
+            <a href="https://drive.google.com/file/d/18dZCfyEc6nQmAVaDAvVav2jv5KRSp0kf/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-acid-bright bg-acid-bright text-acid-dark font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-acid-pale">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Baixar Parte 1</span>
+            </a>
+          </article>
+
+          <!-- Parte 2: Intermediário -->
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-acid-mid transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-acid-bright shrink-0" aria-hidden="true">trending_up</span>
+                  <h3 class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">Parte 2 · Intermediário</h3>
+                </div>
+                <span class="font-label text-label-md text-acid-mid shrink-0" data-design-text-token="label-md">38 págs</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Recon avançado, enumeração de APIs, SSRF e falhas de lógica de negócio para ir além do básico.
+              </p>
+            </div>
+            <a href="https://drive.google.com/file/d/1g4iAA8NnTXNdiWdQxSoZzOBokwXvfdVq/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-acid-bright hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Baixar Parte 2</span>
+            </a>
+          </article>
+
+          <!-- Parte 3: Avançado -->
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-acid-mid transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-acid-bright shrink-0" aria-hidden="true">bolt</span>
+                  <h3 class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">Parte 3 · Avançado</h3>
+                </div>
+                <span class="font-label text-label-md text-acid-mid shrink-0" data-design-text-token="label-md">36 págs</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                HTTP request smuggling, cache poisoning e chained exploits para encadear vulnerabilidades de alto impacto.
+              </p>
+            </div>
+            <a href="https://drive.google.com/file/d/1fv9aVsmIFq6iVdurY2Ly9cKYsoCD_uLX/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-acid-bright hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Baixar Parte 3</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Trilha de progressão -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./trilha --progressao</span>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+            Parte 1 (Fundamentos) → Parte 2 (Intermediário) → Parte 3 (Avançado) · 122 páginas no total
+          </span>
+        </div>
+      </section>
+
+      <!-- Pix Donation & Telegram Community Cards -->
+      <section aria-label="Apoie o projeto e comunidade" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Pix Donation Card -->
+        <article aria-labelledby="pix-donation-title" class="h-full flex flex-col border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-sm rounded">
+          <div class="flex-1 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="w-full flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+                <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat /etc/pix/apoie.conf</span>
+                <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">DOAÇÃO VOLUNTÁRIA</span>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="shrink-0 w-44 h-44 md:w-48 md:h-48 p-gutter-sm rounded border-2 border-acid-mid bg-dark-surface flex items-center justify-center">
+  <img src="../images/qr-pix.png" alt="QR Code Pix para apoiar o projeto Bug Hunter BR" class="w-full h-full object-contain block">
+</div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 id="pix-donation-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-pale text-balance" data-design-text-token="headline-lg">
+                    Apoie o projeto via Pix
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                    O guia é 100% gratuito. Se ele te ajudou a dar os primeiros passos, qualquer contribuição mantém o projeto ativo e atualizado.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-sm text-left">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">CHAVE PIX (ALEATÓRIA)</span>
+                <code id="pix-key-value" class="font-label text-label-md text-acid-bright break-all select-all" data-design-text-token="label-md">37c7df39-63cf-4244-83e0-61554bf93135</code>
+              </div>
+
+              <button type="button" id="copy-pix-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-acid-mid bg-light-surface-container dark:bg-dark-surface-container text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-acid-bright hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+                <span id="copy-pix-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+                <span id="copy-pix-label" data-design-text-token="label-md">Copiar chave Pix</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Telegram Community QR Card -->
+        <article aria-labelledby="telegram-qr-title" class="h-full flex flex-col border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-sm rounded">
+          <div class="flex-1 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="w-full flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+                <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./telegram --comunidade</span>
+                <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">@BUG_HUNTER_BR</span>
+              </div>
+
+              <div class="flex flex-col items-center text-center gap-gutter-md">
+                <div class="shrink-0 p-gutter-sm rounded border-2 border-acid-mid bg-dark-surface flex items-center justify-center">
+                  <img src="../images/qr-telegram.png" alt="QR Code do grupo Telegram Bug Hunter BR" class="w-40 h-40 md:w-44 md:h-44 object-contain block">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 id="telegram-qr-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-pale text-balance" data-design-text-token="headline-lg">
+                    Grupo no Telegram
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                    Escaneie o QR code ou entre pelo link para tirar dúvidas, trocar experiências e acompanhar novidades com a comunidade BR.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-sm text-left">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">CANAL // CONVITE_DIRETO</span>
+                <span class="font-label text-label-md text-acid-bright break-all" data-design-text-token="label-md">t.me/+0nDJK8PYeyw1ZmJh</span>
+              </div>
+
+              <a href="https://t.me/+0nDJK8PYeyw1ZmJh" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-acid-mid bg-light-surface-container dark:bg-dark-surface-container text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-acid-bright hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+                <span data-design-text-token="label-md">Entrar no grupo Telegram</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Legal Warning Banner (Dark Red Background) -->
+      <section id="aviso-legal" aria-label="Aviso legal e ético">
+        <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-gutter-md p-gutter-lg rounded border-2 border-alert-border bg-light-surface dark:bg-dark-surface text-on-alert-bg">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">warning</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">
+            Este material é educacional. Testar sistemas sem autorização é crime (art. 154-A do Código Penal).
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-md items-center text-center">
+        <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+          © 2026 Bug Hunter BR · Material educacional gratuito
+        </p>
+
+        <nav aria-label="Links do rodapé" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="../index.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Início]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Lab]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Ética]</a>
+        </nav>
+
+        <p class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+          <span>Feito com</span>
+          <span class="material-symbols-outlined text-title-lg text-acid-bright" aria-hidden="true">local_cafe</span>
+          <svg class="w-5 h-5 text-acid-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 10 14.5c1.5.8 3 .5 3.5-1L14 10h7l-.8 5.2c-.4 2.6-2.7 4.3-5.4 4.3-2.3 0-4-1.1-5.8-2.2L2.5 13.5Z"></path>
+            <path d="M17.5 7c0-1.5 1.5-2 1.5-3.5"></path>
+          </svg>
+          
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('copy-pix-btn');
+      const label = document.getElementById('copy-pix-label');
+      const icon = document.getElementById('copy-pix-icon');
+      const pixKey = '37c7df39-63cf-4244-83e0-61554bf93135';
+
+      if (!btn || !label || !icon) return;
+
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pixKey);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = pixKey;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        label.textContent = 'Copiado!';
+        icon.textContent = 'check';
+        btn.classList.add('border-acid-bright', 'bg-acid-bright', 'text-acid-dark');
+        btn.classList.remove('text-acid-bright', 'bg-light-surface-container', 'dark:bg-dark-surface-container');
+
+        setTimeout(() => {
+          label.textContent = 'Copiar chave Pix';
+          icon.textContent = 'content_copy';
+          btn.classList.remove('border-acid-bright', 'bg-acid-bright', 'text-acid-dark');
+          btn.classList.add('text-acid-bright', 'bg-light-surface-container', 'dark:bg-dark-surface-container');
+        }, 2000);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        if (icon) icon.textContent = open ? 'menu' : 'close';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (icon) icon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+</body></html>

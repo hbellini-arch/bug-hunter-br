@@ -1,0 +1,926 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório interativo — Prévia do Cap. 5 | Bug Hunter BR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'acid-dark': '#3C3906',
+        'acid-olive': '#7A7A0D',
+        'acid-mid': '#B9B812',
+        'acid-bright': '#FFFE34',
+        'acid-pale': '#FFFF8D',
+        'telegram-bg': '#1D4ED8',
+        'on-telegram-bg': '#FFFFFF',
+        'alert-bg': '#450A0A',
+        'on-alert-bg': '#FECACA',
+        'alert-border': '#991B1B',
+        'light-primary': '#626200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B9B812',
+        'light-on-primary-container': '#1E1C00',
+        'light-secondary': '#616127',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E39B',
+        'light-on-secondary-container': '#1E1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFADE',
+        'light-on-background': '#1E1C00',
+        'light-surface': '#FFFADE',
+        'light-surface-container-low': '#FDF6B1',
+        'light-surface-container': '#F7F0AC',
+        'light-surface-container-high': '#F1EBA7',
+        'light-on-surface': '#1E1C00',
+        'light-on-surface-variant': '#484834',
+        'light-outline': '#797862',
+        'light-outline-variant': '#CAC7AE',
+        'dark-primary': '#D5D435',
+        'dark-on-primary': '#1E1C00',
+        'dark-primary-container': '#B9B812',
+        'dark-on-primary-container': '#161400',
+        'dark-secondary': '#CCCA84',
+        'dark-on-secondary': '#1E1C00',
+        'dark-secondary-container': '#4C4B13',
+        'dark-on-secondary-container': '#EBE5A2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161400',
+        'dark-on-background': '#EBE5A2',
+        'dark-surface': '#161400',
+        'dark-surface-container-low': '#1E1C00',
+        'dark-surface-container': '#232000',
+        'dark-surface-container-high': '#2E2B00',
+        'dark-on-surface': '#EBE5A2',
+        'dark-on-surface-variant': '#CAC7AE',
+        'dark-outline': '#93927B',
+        'dark-outline-variant': '#484834',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Special Elite"', 'sans-serif'],
+        'headline': ['"Special Elite"', 'sans-serif'],
+        'title': ['"PT Mono"', 'sans-serif'],
+        'body': ['"Agdasima"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Agdasima&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Terminal Bar / Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../index.html" class="flex items-center gap-gutter-md min-w-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright rounded">
+          <div class="w-12 h-12 shrink-0 rounded border border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs flex items-center justify-center">
+            <pre aria-label="B em arte ANSI Shadow" class="font-bold select-none whitespace-pre leading-none tracking-normal text-[6px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗ 
+██╔══██╗
+██████╔╝
+██╔══██╗
+██████╔╝
+╚═════╝ </pre>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">BUG_HUNTER_BR</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">~/guia-educacional/lab</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden sm:flex items-center gap-gutter-lg">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="#lab-setup" aria-current="page" class="font-label text-label-md text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" class="sm:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright hover:border-acid-bright transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden sm:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="#lab-setup" aria-current="page" class="font-label text-label-md py-gutter-xs text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="topo" class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+      <!-- Short Hero -->
+      <section aria-labelledby="lab-hero-title" class="border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-md rounded">
+        <div class="border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">hunter@lab:~$ ./setup-lab.sh --preview</span>
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-acid-bright bg-acid-bright text-acid-dark">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">sports_esports</span>
+              <span class="font-label text-label-md font-bold" data-design-text-token="label-md">DEMONSTRAÇÃO — não executa</span>
+            </div>
+          </div>
+
+          <h1 id="lab-hero-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Laboratório interativo — Prévia do Cap. 5
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Comandos ilustrativos. Tutorial completo no PDF.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Interactive Lab Terminal -->
+      <section id="lab-setup" aria-label="Simulador de laboratório local" class="flex flex-col gap-gutter-lg">
+        <div class="border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded overflow-hidden">
+          <!-- Terminal Chrome Header + Mode Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-acid-bright" aria-hidden="true">terminal</span>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">bash — ~/bughunter-lab</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div role="group" aria-label="Modo de simulação" class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface p-gutter-xs gap-gutter-xs">
+                <button type="button" id="lab-mode-happy" data-lab-mode="happy" aria-pressed="true" class="lab-mode-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-acid-bright text-acid-dark font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md">Caminho feliz</span>
+                </button>
+                <button type="button" id="lab-mode-realistic" data-lab-mode="realistic" aria-pressed="false" class="lab-mode-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-md">Modo realista</span>
+                </button>
+              </div>
+              <span id="lab-progress-badge" class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">Etapa 1/4</span>
+            </div>
+          </div>
+
+          <!-- Interactive Step Tabs -->
+          <div role="tablist" aria-label="Etapas do laboratório" class="flex flex-wrap gap-gutter-xs px-gutter-md pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <button type="button" role="tab" aria-selected="true" aria-controls="lab-panel-1" id="lab-tab-1" data-lab-tab="1" class="lab-tab-btn px-gutter-md py-gutter-sm rounded-t border border-b-0 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">01_alvos_docker</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="lab-panel-2" id="lab-tab-2" data-lab-tab="2" class="lab-tab-btn px-gutter-md py-gutter-sm rounded-t border border-b-0 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">02_burp_proxy</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="lab-panel-3" id="lab-tab-3" data-lab-tab="3" class="lab-tab-btn px-gutter-md py-gutter-sm rounded-t border border-b-0 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">03_nmap_recon</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="lab-panel-4" id="lab-tab-4" data-lab-tab="4" class="lab-tab-btn px-gutter-md py-gutter-sm rounded-t border border-b-0 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">04_verificar</span>
+            </button>
+          </div>
+
+          <!-- Terminal Panels -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+            <!-- Panel 1 -->
+            <div id="lab-panel-1" role="tabpanel" aria-labelledby="lab-tab-1" data-lab-panel="1" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-bright">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">track_changes</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">O que você vai fazer</span>
+                  </div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="title-lg">Subir OWASP Juice Shop isolado em localhost</h2>
+                </div>
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-mid">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">lightbulb</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Por que isso importa</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Laboratório próprio = zero risco legal. Nunca aponte ferramentas pra sites de terceiros.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-mid whitespace-nowrap" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
+                    <span>O COMANDO</span>
+                  </span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" data-copy-cmd="docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop" class="lab-copy-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-acid-mid font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-md">Copiar</span>
+                    </button>
+                    <button type="button" data-run-sim="1" class="lab-sim-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-acid-bright bg-acid-bright text-acid-dark hover:bg-acid-pale font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                      <span data-design-text-token="label-md">Simular</span>
+                    </button>
+                  </div>
+                </div>
+                <pre class="font-label text-label-md text-acid-pale overflow-x-auto"><code data-design-text-token="label-md">$ docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop</code></pre>
+              </div>
+
+              <div id="lab-output-1" class="hidden p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md">
+                <div data-output-happy="1" class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <p data-design-text-token="label-md">info: Listening on port 3000 (127.0.0.1:3000)</p>
+                  <p class="text-acid-bright" data-design-text-token="label-md">[OK] Ambiente local pronto em http://127.0.0.1:3000</p>
+                </div>
+                <div data-output-realistic="1" class="hidden flex flex-col gap-gutter-xs text-on-alert-bg bg-alert-bg border border-alert-border p-gutter-sm rounded">
+                  <p data-design-text-token="label-md">bash: docker: command not found</p>
+                  <p data-design-text-token="label-md">[ERRO] Docker não está instalado ou não está no PATH do sistema.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex items-center gap-gutter-xs text-acid-bright">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">O que observar</span>
+                </div>
+                <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+                  <span class="text-acid-bright">Sucesso:</span> Listening on port 3000 (127.0.0.1:3000)
+                </p>
+                <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                  <span class="text-acid-mid">Erro comum:</span> port is already allocated — porta 3000 ocupada, use -p 127.0.0.1:3001:3000
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                  <span>Cap. 5.5 — Laboratórios e ambientes seguros</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div id="lab-panel-2" role="tabpanel" aria-labelledby="lab-tab-2" data-lab-panel="2" class="hidden flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-bright">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">track_changes</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">O que você vai fazer</span>
+                  </div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="title-lg">Baixar o certificado CA do Burp pra interceptar HTTPS local</h2>
+                </div>
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-mid">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">lightbulb</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Por que isso importa</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Sem o CA, o navegador rejeita a conexão. Mas cuidado: um CA confiável demais decifra TODO o seu tráfego. Use só no perfil de laboratório.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-mid whitespace-nowrap" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
+                    <span>O COMANDO</span>
+                  </span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" data-copy-cmd="curl -x http://127.0.0.1:8080 http://burpsuite/cert -o cacert.der" class="lab-copy-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-acid-mid font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-md">Copiar</span>
+                    </button>
+                    <button type="button" data-run-sim="2" class="lab-sim-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-acid-bright bg-acid-bright text-acid-dark hover:bg-acid-pale font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                      <span data-design-text-token="label-md">Simular</span>
+                    </button>
+                  </div>
+                </div>
+                <pre class="font-label text-label-md text-acid-pale overflow-x-auto"><code data-design-text-token="label-md">$ curl -x http://127.0.0.1:8080 http://burpsuite/cert -o cacert.der</code></pre>
+              </div>
+
+              <div id="lab-output-2" class="hidden p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md">
+                <div data-output-happy="2" class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <p data-design-text-token="label-md">Saved 1.3 KB to cacert.der</p>
+                  <p class="text-acid-bright" data-design-text-token="label-md">[OK] Importe cacert.der em Configurações &gt; Certificados do Firefox</p>
+                </div>
+                <div data-output-realistic="2" class="hidden flex flex-col gap-gutter-xs text-on-alert-bg bg-alert-bg border border-alert-border p-gutter-sm rounded">
+                  <p data-design-text-token="label-md">curl: (7) Failed to connect to 127.0.0.1 port 8080: Connection refused</p>
+                  <p data-design-text-token="label-md">[ERRO] Burp não está rodando na porta 8080.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex items-center gap-gutter-xs text-acid-bright">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">O que observar</span>
+                </div>
+                <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+                  <span class="text-acid-bright">Sucesso:</span> Saved 1.3 KB to cacert.der
+                </p>
+                <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                  <span class="text-acid-mid">Erro comum:</span> SSL certificate problem — você está pedindo HTTPS no Burp (use http://burpsuite/cert)
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                  <span>Cap. 5.3 — Proxy HTTP: Burp Suite e OWASP ZAP</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div id="lab-panel-3" role="tabpanel" aria-labelledby="lab-tab-3" data-lab-panel="3" class="hidden flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-bright">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">track_changes</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">O que você vai fazer</span>
+                  </div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="title-lg">Mapear portas e serviços apenas no host local</h2>
+                </div>
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-mid">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">lightbulb</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Por que isso importa</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Saber o que está exposto antes de testar. Nmap em redes sem autorização pode ser ilegal.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-mid whitespace-nowrap" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
+                    <span>O COMANDO</span>
+                  </span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" data-copy-cmd="nmap -sV -p 3000,8080 127.0.0.1" class="lab-copy-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-acid-mid font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-md">Copiar</span>
+                    </button>
+                    <button type="button" data-run-sim="3" class="lab-sim-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-acid-bright bg-acid-bright text-acid-dark hover:bg-acid-pale font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                      <span data-design-text-token="label-md">Simular</span>
+                    </button>
+                  </div>
+                </div>
+                <pre class="font-label text-label-md text-acid-pale overflow-x-auto"><code data-design-text-token="label-md">$ nmap -sV -p 3000,8080 127.0.0.1</code></pre>
+              </div>
+
+              <div id="lab-output-3" class="hidden p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md">
+                <div data-output-happy="3" class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <p data-design-text-token="label-md">3000/tcp open  http  Node.js Express (OWASP Juice Shop)</p>
+                  <p class="text-acid-bright" data-design-text-token="label-md">8080/tcp open  http-proxy  Burp Suite Proxy</p>
+                </div>
+                <div data-output-realistic="3" class="hidden flex flex-col gap-gutter-xs text-on-alert-bg bg-alert-bg border border-alert-border p-gutter-sm rounded">
+                  <p data-design-text-token="label-md">Nmap done: 1 IP address (1 host up) scanned — 0 ports open</p>
+                  <p data-design-text-token="label-md">[ERRO] Serviço não subiu ou porta errada.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex items-center gap-gutter-xs text-acid-bright">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">O que observar</span>
+                </div>
+                <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+                  <span class="text-acid-bright">Sucesso:</span> 3000/tcp open http Node.js Express (OWASP Juice Shop)
+                </p>
+                <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                  <span class="text-acid-mid">Erro comum:</span> 0 ports open — serviço não subiu ou você escaneou portas erradas
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                  <span>Cap. 5.4 — Linha de comando e reconhecimento</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Panel 4 -->
+            <div id="lab-panel-4" role="tabpanel" aria-labelledby="lab-tab-4" data-lab-panel="4" class="hidden flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-bright">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">track_changes</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">O que você vai fazer</span>
+                  </div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="title-lg">Validar que o alvo está respondendo antes do primeiro teste</h2>
+                </div>
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                  <div class="flex items-center gap-gutter-xs text-acid-mid">
+                    <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">lightbulb</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Por que isso importa</span>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Confirmar escopo e funcionamento. Testar sem baseline gera falsos positivos.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-mid whitespace-nowrap" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
+                    <span>O COMANDO</span>
+                  </span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" data-copy-cmd="curl -I http://127.0.0.1:3000" class="lab-copy-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:border-acid-mid font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-md">Copiar</span>
+                    </button>
+                    <button type="button" data-run-sim="4" class="lab-sim-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-acid-bright bg-acid-bright text-acid-dark hover:bg-acid-pale font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                      <span data-design-text-token="label-md">Simular</span>
+                    </button>
+                  </div>
+                </div>
+                <pre class="font-label text-label-md text-acid-pale overflow-x-auto"><code data-design-text-token="label-md">$ curl -I http://127.0.0.1:3000</code></pre>
+              </div>
+
+              <div id="lab-output-4" class="hidden p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md">
+                <div data-output-happy="4" class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <p data-design-text-token="label-md">HTTP/1.1 200 OK</p>
+                  <p class="text-acid-bright" data-design-text-token="label-md">[OK] Alvo local respondendo. Bom estudo ético!</p>
+                </div>
+                <div data-output-realistic="4" class="hidden flex flex-col gap-gutter-xs text-on-alert-bg bg-alert-bg border border-alert-border p-gutter-sm rounded">
+                  <p data-design-text-token="label-md">curl: (7) Failed to connect to 127.0.0.1 port 3000: Connection refused</p>
+                  <p data-design-text-token="label-md">[ERRO] Juice Shop não está rodando.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <div class="flex items-center gap-gutter-xs text-acid-bright">
+                  <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">O que observar</span>
+                </div>
+                <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+                  <span class="text-acid-bright">Sucesso:</span> HTTP/1.1 200 OK
+                </p>
+                <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                  <span class="text-acid-mid">Erro comum:</span> Connection refused — Juice Shop não está rodando, volte à Tab 1
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+                  <span>Cap. 3.7 — Testar com método e registrar evidências</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive CLI Prompt -->
+            <div class="border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <div id="lab-cli-history" class="hidden flex flex-col gap-gutter-xs p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+              <form id="lab-cli-form" class="flex flex-wrap items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+                <label for="lab-cli-input" class="font-label text-label-md text-acid-bright shrink-0" data-design-text-token="label-md">hunter@lab:~$</label>
+                <input id="lab-cli-input" type="text" placeholder="Digite &#39;help&#39;, &#39;docker&#39;, &#39;burp&#39;, &#39;nmap&#39;, &#39;verify&#39; ou &#39;clear&#39;" autocomplete="off" class="flex-1 min-w-0 bg-transparent border-0 p-0 font-label text-label-md text-acid-pale placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+                <button type="submit" class="px-gutter-md py-gutter-xs rounded border border-acid-mid bg-light-surface-container dark:bg-dark-surface-container text-acid-bright hover:border-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Executar</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Desafio — Interprete o output (3 questões) -->
+      <section id="desafio" aria-labelledby="section-challenge-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./quiz.sh --cap5</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-acid-bright shrink-0" aria-hidden="true">extension</span>
+            <h2 id="section-challenge-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-pale text-balance" data-design-text-token="headline-lg">Desafio — Interprete o output</h2>
+          </div>
+        </div>
+
+        <!-- Question 1 -->
+        <article data-question-id="1" class="flex flex-col gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">QUESTÃO 01/03</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">nmap_recon</span>
+          </div>
+          <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md text-light-on-surface dark:text-dark-on-surface overflow-x-auto">
+            <pre class="whitespace-pre-wrap leading-relaxed" data-design-text-token="label-md">O usuário rodou:
+  $ nmap -sV 127.0.0.1
+  All 1000 scanned ports on localhost are closed
+Ele conclui: &#34;O laboratório está vazio.&#34; O que está errado?</pre>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm" role="group" aria-label="Opções da questão 1">
+            <button type="button" data-q="1" data-opt="A" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[A] Nada, ele está certo</span>
+            </button>
+            <button type="button" data-q="1" data-opt="B" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[B] Ele escaneou só as 1000 portas padrão, o Juice Shop usa 3000</span>
+            </button>
+            <button type="button" data-q="1" data-opt="C" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[C] Nmap não funciona em localhost</span>
+            </button>
+            <button type="button" data-q="1" data-opt="D" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[D] O Docker está em outro host</span>
+            </button>
+          </div>
+          <div id="quiz-feedback-1" class="hidden p-gutter-md rounded border font-label text-label-md"></div>
+        </article>
+
+        <!-- Question 2 -->
+        <article data-question-id="2" class="flex flex-col gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">QUESTÃO 02/03</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">burp_proxy</span>
+          </div>
+          <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md text-light-on-surface dark:text-dark-on-surface overflow-x-auto">
+            <pre class="whitespace-pre-wrap leading-relaxed" data-design-text-token="label-md">Ao tentar baixar o certificado do Burp, aparece:
+  $ curl -x http://127.0.0.1:8080 https://burpsuite/cert -o cacert.der
+  curl: (60) SSL certificate problem: self-signed certificate in certificate chain
+Por que isso aconteceu?</pre>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm" role="group" aria-label="Opções da questão 2">
+            <button type="button" data-q="2" data-opt="A" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[A] O Burp está desligado</span>
+            </button>
+            <button type="button" data-q="2" data-opt="B" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[B] A porta do Burp é 3000, não 8080</span>
+            </button>
+            <button type="button" data-q="2" data-opt="C" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[C] Você pediu HTTPS antes de instalar o CA; use http://burpsuite/cert</span>
+            </button>
+            <button type="button" data-q="2" data-opt="D" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[D] O curl não suporta arquivos .der</span>
+            </button>
+          </div>
+          <div id="quiz-feedback-2" class="hidden p-gutter-md rounded border font-label text-label-md"></div>
+        </article>
+
+        <!-- Question 3 -->
+        <article data-question-id="3" class="flex flex-col gap-gutter-md p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">QUESTÃO 03/03</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">alvos_docker</span>
+          </div>
+          <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-label text-label-md text-light-on-surface dark:text-dark-on-surface overflow-x-auto">
+            <pre class="whitespace-pre-wrap leading-relaxed" data-design-text-token="label-md">Ao subir o laboratório, o Docker retorna:
+  $ docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+  Bind for 127.0.0.1:3000 failed: port is already allocated
+Como resolver sem derrubar o outro serviço?</pre>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm" role="group" aria-label="Opções da questão 3">
+            <button type="button" data-q="3" data-opt="A" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[A] Mapear para outra porta local, ex: -p 127.0.0.1:3001:3000</span>
+            </button>
+            <button type="button" data-q="3" data-opt="B" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[B] Usar --network host para ignorar portas</span>
+            </button>
+            <button type="button" data-q="3" data-opt="C" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[C] Trocar 127.0.0.1 por 0.0.0.0</span>
+            </button>
+            <button type="button" data-q="3" data-opt="D" class="quiz-opt-btn text-left p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface hover:border-acid-mid text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">[D] Reinstalar o Docker</span>
+            </button>
+          </div>
+          <div id="quiz-feedback-3" class="hidden p-gutter-md rounded border font-label text-label-md"></div>
+        </article>
+
+        <!-- Final Score Banner (shown once all 3 answered) -->
+        <div id="quiz-score-card" class="hidden flex flex-col md:flex-row items-center justify-between gap-gutter-md p-gutter-lg rounded border-2 border-acid-bright bg-light-surface-container dark:bg-dark-surface-container">
+          <div class="flex flex-col gap-gutter-xs text-center md:text-left">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./quiz.sh --result</span>
+            <p id="quiz-score-text" class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">Placar: 0/3 acertos</p>
+          </div>
+          <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-acid-bright bg-acid-bright text-acid-dark font-label text-label-lg font-bold transition-colors duration-state-change ease-state-change hover:bg-acid-pale shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Baixar PDF</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section aria-label="Download do capítulo completo">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-gutter-md p-gutter-lg rounded border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <div class="flex flex-col gap-gutter-xs text-center md:text-left">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat ./guia-completo.pdf</span>
+            <p class="font-title text-title-lg text-acid-pale text-pretty" data-design-text-token="title-lg">Quer o passo a passo completo com Docker, Burp e nmap?</p>
+          </div>
+          <a href="../download-pdf/DownloadPdf.html#download" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-acid-bright bg-acid-bright text-acid-dark font-label text-label-lg font-bold transition-colors duration-state-change ease-state-change hover:bg-acid-pale shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Baixar PDF — Cap. 5 completo</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-md items-center text-center">
+        <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+          © 2026 Bug Hunter BR · Material educacional gratuito
+        </p>
+
+        <nav aria-label="Links do rodapé" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="../index.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Início]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Ética]</a>
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Download PDF]</a>
+        </nav>
+
+        <p class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+          <span>Feito com</span>
+          <span class="material-symbols-outlined text-title-lg text-acid-bright" aria-hidden="true">local_cafe</span>
+          <svg class="w-5 h-5 text-acid-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 10 14.5c1.5.8 3 .5 3.5-1L14 10h7l-.8 5.2c-.4 2.6-2.7 4.3-5.4 4.3-2.3 0-4-1.1-5.8-2.2L2.5 13.5Z"></path>
+            <path d="M17.5 7c0-1.5 1.5-2 1.5-3.5"></path>
+          </svg>
+          
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.lab-tab-btn');
+      var panels = document.querySelectorAll('[data-lab-panel]');
+      var progressBadge = document.getElementById('lab-progress-badge');
+      var labMode = 'happy';
+      var modeButtons = document.querySelectorAll('.lab-mode-btn');
+
+      function applyOutputMode(id) {
+        var happyEl = document.querySelector('[data-output-happy="' + id + '"]');
+        var realisticEl = document.querySelector('[data-output-realistic="' + id + '"]');
+        if (happyEl && realisticEl) {
+          if (labMode === 'realistic') {
+            happyEl.classList.add('hidden');
+            realisticEl.classList.remove('hidden');
+          } else {
+            realisticEl.classList.add('hidden');
+            happyEl.classList.remove('hidden');
+          }
+        }
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          labMode = btn.getAttribute('data-lab-mode') || 'happy';
+          modeButtons.forEach(function (b) {
+            var isSelected = b.getAttribute('data-lab-mode') === labMode;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              b.classList.add('bg-acid-bright', 'text-acid-dark');
+              b.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:text-acid-bright');
+            } else {
+              b.classList.remove('bg-acid-bright', 'text-acid-dark');
+              b.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:text-acid-bright');
+            }
+          });
+          ['1', '2', '3', '4'].forEach(applyOutputMode);
+        });
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-lab-tab');
+
+          tabs.forEach(function (t) {
+            var isActive = t.getAttribute('data-lab-tab') === target;
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            if (isActive) {
+              t.classList.add('border-acid-mid', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-low', 'text-acid-bright');
+              t.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            } else {
+              t.classList.remove('border-acid-mid', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-low', 'text-acid-bright');
+              t.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            }
+          });
+
+          panels.forEach(function (panel) {
+            if (panel.getAttribute('data-lab-panel') === target) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+
+          if (progressBadge) {
+            progressBadge.textContent = 'Etapa ' + target + '/4';
+          }
+        });
+      });
+
+      document.querySelectorAll('.lab-sim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-run-sim');
+          var output = document.getElementById('lab-output-' + id);
+          if (output) {
+            applyOutputMode(id);
+            output.classList.toggle('hidden');
+          }
+        });
+      });
+
+      document.querySelectorAll('.lab-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-cmd') || '';
+          var labelSpan = btn.querySelector('span[data-design-text-token]');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cmd);
+            }
+          } catch (e) {}
+          if (labelSpan) {
+            var prev = labelSpan.textContent;
+            labelSpan.textContent = 'Copiado!';
+            setTimeout(function () {
+              labelSpan.textContent = prev;
+            }, 1500);
+          }
+        });
+      });
+
+      var cliForm = document.getElementById('lab-cli-form');
+      var cliInput = document.getElementById('lab-cli-input');
+      var cliHistory = document.getElementById('lab-cli-history');
+      var cliResponses = {
+        help: 'Comandos disponíveis: docker | burp | nmap | verify | clear',
+        docker: '[01] docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop',
+        burp: '[02] Proxy em 127.0.0.1:8080 e importe cacert.der no Firefox',
+        nmap: '[03] nmap -sV -p 3000,8080 127.0.0.1 (apenas alvo local)',
+        verify: '[04] curl -I http://127.0.0.1:3000 -> HTTP/1.1 200 OK'
+      };
+
+      if (cliForm && cliInput && cliHistory) {
+        cliForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var cmd = (cliInput.value || '').trim().toLowerCase();
+          if (!cmd) return;
+          if (cmd === 'clear') {
+            cliHistory.innerHTML = '';
+            cliHistory.classList.add('hidden');
+            cliInput.value = '';
+            return;
+          }
+          cliHistory.classList.remove('hidden');
+          var cmdLine = document.createElement('p');
+          cmdLine.className = 'text-acid-bright';
+          cmdLine.textContent = 'hunter@lab:~$ ' + cmd;
+          var outLine = document.createElement('p');
+          outLine.textContent = cliResponses[cmd] || "Comando não encontrado. Digite 'help'.";
+          cliHistory.appendChild(cmdLine);
+          cliHistory.appendChild(outLine);
+          cliInput.value = '';
+        });
+      }
+
+      var quizData = {
+        '1': {
+          correct: 'B',
+          ok: 'Correto! Nmap por padrão testa apenas as 1000 portas mais comuns — a porta 3000 fica de fora. Use -p 3000 ou -p-.',
+          reasons: {
+            A: 'Incorreto: o Juice Shop está rodando na porta 3000, que não entra nas 1000 portas padrão do nmap.',
+            C: 'Incorreto: o nmap funciona normalmente em 127.0.0.1.',
+            D: 'Incorreto: com -p 127.0.0.1:3000:3000, o container escuta no próprio localhost.'
+          }
+        },
+        '2': {
+          correct: 'C',
+          ok: 'Correto! Sem o certificado CA do Burp instalado, o curl rejeita o HTTPS. Baixe primeiro via http://burpsuite/cert.',
+          reasons: {
+            A: 'Incorreto: se o Burp estivesse desligado, o erro seria Connection refused.',
+            B: 'Incorreto: a porta padrão do proxy do Burp é 8080.',
+            D: 'Incorreto: o curl salva qualquer arquivo com -o; o bloqueio foi na validação TLS.'
+          }
+        },
+        '3': {
+          correct: 'A',
+          ok: 'Correto! Mapeando outra porta no host (-p 127.0.0.1:3001:3000), o Juice Shop continua na 3000 dentro do container sem conflito.',
+          reasons: {
+            B: 'Incorreto: --network host remove o isolamento de rede e ainda colide na porta 3000.',
+            C: 'Incorreto: 0.0.0.0 exporia o alvo na rede local inteira e ainda colidiria na porta 3000.',
+            D: 'Incorreto: a porta está apenas ocupada por outro processo; basta escolher outra porta no host.'
+          }
+        }
+      };
+      var quizAnswers = {};
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-q');
+          var opt = btn.getAttribute('data-opt');
+          var info = quizData[q];
+          if (!info) return;
+
+          document.querySelectorAll('.quiz-opt-btn[data-q="' + q + '"]').forEach(function (b) {
+            b.classList.remove('border-acid-bright', 'bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-alert-border', 'bg-alert-bg', 'text-on-alert-bg');
+            b.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface', 'dark:bg-dark-surface');
+          });
+
+          btn.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface', 'dark:bg-dark-surface');
+          var feedback = document.getElementById('quiz-feedback-' + q);
+
+          if (opt === info.correct) {
+            btn.classList.add('border-acid-bright', 'bg-light-surface-container', 'dark:bg-dark-surface-container');
+            quizAnswers[q] = true;
+            if (feedback) {
+              feedback.className = 'p-gutter-md rounded border border-acid-bright bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-acid-bright';
+              feedback.textContent = info.ok;
+            }
+          } else {
+            btn.classList.add('border-alert-border', 'bg-alert-bg', 'text-on-alert-bg');
+            quizAnswers[q] = false;
+            if (feedback) {
+              feedback.className = 'p-gutter-md rounded border border-alert-border bg-alert-bg font-label text-label-md text-on-alert-bg';
+              feedback.textContent = info.reasons[opt] || 'Incorreto.';
+            }
+          }
+
+          if (Object.keys(quizAnswers).length === 3) {
+            var score = 0;
+            Object.keys(quizAnswers).forEach(function (k) {
+              if (quizAnswers[k]) score++;
+            });
+            var scoreCard = document.getElementById('quiz-score-card');
+            var scoreText = document.getElementById('quiz-score-text');
+            if (scoreCard && scoreText) {
+              scoreText.textContent = 'Placar: ' + score + '/3 acertos';
+              scoreCard.classList.remove('hidden');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        if (icon) icon.textContent = open ? 'menu' : 'close';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (icon) icon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+
+</body></html>

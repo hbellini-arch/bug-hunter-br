@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ética e Regras de Ouro | Bug Hunter BR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'acid-dark': '#3C3906',
+        'acid-olive': '#7A7A0D',
+        'acid-mid': '#B9B812',
+        'acid-bright': '#FFFE34',
+        'acid-pale': '#FFFF8D',
+        'telegram-bg': '#1D4ED8',
+        'on-telegram-bg': '#FFFFFF',
+        'alert-bg': '#450A0A',
+        'on-alert-bg': '#FECACA',
+        'alert-border': '#991B1B',
+        'light-primary': '#626200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B9B812',
+        'light-on-primary-container': '#1E1C00',
+        'light-secondary': '#616127',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E39B',
+        'light-on-secondary-container': '#1E1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFADE',
+        'light-on-background': '#1E1C00',
+        'light-surface': '#FFFADE',
+        'light-surface-container-low': '#FDF6B1',
+        'light-surface-container': '#F7F0AC',
+        'light-surface-container-high': '#F1EBA7',
+        'light-on-surface': '#1E1C00',
+        'light-on-surface-variant': '#484834',
+        'light-outline': '#797862',
+        'light-outline-variant': '#CAC7AE',
+        'dark-primary': '#D5D435',
+        'dark-on-primary': '#1E1C00',
+        'dark-primary-container': '#B9B812',
+        'dark-on-primary-container': '#161400',
+        'dark-secondary': '#CCCA84',
+        'dark-on-secondary': '#1E1C00',
+        'dark-secondary-container': '#4C4B13',
+        'dark-on-secondary-container': '#EBE5A2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161400',
+        'dark-on-background': '#EBE5A2',
+        'dark-surface': '#161400',
+        'dark-surface-container-low': '#1E1C00',
+        'dark-surface-container': '#232000',
+        'dark-surface-container-high': '#2E2B00',
+        'dark-on-surface': '#EBE5A2',
+        'dark-on-surface-variant': '#CAC7AE',
+        'dark-outline': '#93927B',
+        'dark-outline-variant': '#484834',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Special Elite"', 'sans-serif'],
+        'headline': ['"Special Elite"', 'sans-serif'],
+        'title': ['"PT Mono"', 'sans-serif'],
+        'body': ['"Agdasima"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Agdasima&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>html { scroll-behavior: smooth; } section[id] { scroll-margin-top: 80px; } .etica-card { cursor: pointer; touch-action: manipulation; transition: transform 120ms ease, border-color 150ms ease, background-color 150ms ease; } .etica-card:active { transform: scale(0.99); } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Terminal Bar / Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../index.html" class="flex items-center gap-gutter-md min-w-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright rounded">
+          <div class="w-12 h-12 shrink-0 rounded border border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs flex items-center justify-center">
+            <pre aria-label="B em arte ANSI Shadow" class="font-bold select-none whitespace-pre leading-none tracking-normal text-[6px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗ 
+██╔══██╗
+██████╔╝
+██╔══██╗
+██████╔╝
+╚═════╝ </pre>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">BUG_HUNTER_BR</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">~/guia-educacional/etica</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden sm:flex items-center gap-gutter-lg">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="#topo" aria-current="page" class="font-label text-label-md text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" class="sm:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright hover:border-acid-bright transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden sm:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="#topo" aria-current="page" class="font-label text-label-md py-gutter-xs text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="topo" class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+      <!-- Hero + Abertura com bloco vermelho de alerta -->
+      <section aria-labelledby="etica-hero-title" class="flex flex-col gap-gutter-lg">
+        <div class="border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-md rounded">
+          <div class="border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./etica --obrigatorio</span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-acid-bright" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shield</span>
+                <span>LEITURA OBRIGATÓRIA</span>
+              </span>
+            </div>
+
+            <h1 id="etica-hero-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+              Ética, Legalidade e Regras de Ouro
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Sem autorização explícita, curiosidade vira incidente jurídico. Leia estes limites antes de abrir qualquer ferramenta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloco vermelho de abertura -->
+        <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-gutter-md p-gutter-lg rounded border-2 border-alert-border bg-light-surface dark:bg-dark-surface text-on-alert-bg">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-lg" data-design-text-token="title-lg">Esta página não é um aviso decorativo</span>
+            <span class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+              Ela define a fronteira prática entre pesquisa responsável de vulnerabilidades e invasão ilegal de sistemas. Nenhuma recompensa ou aprendizado justifica cruzar essa linha.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sticky Terminal TOC Navigation -->
+      <nav aria-label="Índice da página" class="sticky top-0 z-20 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md rounded flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-acid-mid shrink-0" data-design-text-token="label-md">$ ./etica --toc</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#principio" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Princípio]</a>
+          <a href="#escopo" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Escopo]</a>
+          <a href="#tipos" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Tipos]</a>
+          <a href="#nao-fazer" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Não fazer]</a>
+          <a href="#regra-de-ouro" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Regra de ouro]</a>
+          <a href="#parada" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Parada]</a>
+          <a href="#ferramentas" class="font-label text-label-md text-acid-bright hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright" data-design-text-token="label-md">[Ferramentas]</a>
+        </div>
+      </nav>
+
+      <!-- (1) Princípio inegociável (art. 154-A + LGPD) em bloco alert-bg -->
+      <section id="principio" aria-labelledby="principio-inegociavel" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat /etc/etica/principio-inegociavel.law</span>
+          <h2 id="principio-inegociavel" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Princípio inegociável
+          </h2>
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl rounded border-2 border-alert-border bg-light-surface dark:bg-dark-surface text-on-alert-bg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">lock</span>
+            <h3 class="font-title text-title-lg" data-design-text-token="title-lg">
+              Somente sistemas próprios ou explicitamente autorizados
+            </h3>
+          </div>
+          <p class="font-body text-body-lg text-pretty leading-relaxed" data-design-text-token="body-lg">
+            No Brasil, invadir dispositivo informático alheio — mesmo sem causar dano ou &#34;só para testar&#34; — é crime previsto no <strong>art. 154-A do Código Penal</strong>, com pena agravada quando há obtenção de dados ou prejuízo.
+          </p>
+          <p class="font-body text-body-lg text-pretty leading-relaxed" data-design-text-token="body-lg">
+            Além disso, acessar, copiar ou expor dados de pessoas físicas sem base legal viola a <strong>LGPD (Lei 13.709/2018)</strong>. Encontrou uma falha em algo sem programa público? Pare imediatamente e não explore.
+          </p>
+        </div>
+      </section>
+
+      <!-- (2) Tabela "Antes de qualquer teste" (6 perguntas) -->
+      <section id="escopo" aria-labelledby="antes-de-testar" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./checklist --antes-de-testar</span>
+            <h2 id="antes-de-testar" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+              Antes de qualquer teste
+            </h2>
+          </div>
+          <span id="escopo-counter" class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">[0/6 confirmados · toque para marcar]</span>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant w-1/3" data-design-text-token="label-lg">
+                  Pergunta
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale" data-design-text-token="label-lg">
+                  O que confirmar antes de começar
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">1. Quem autorizou?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Existe política pública (VDP/Bug Bounty) ou contrato assinado permitindo testes?</td>
+              </tr>
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">2. Qual alvo?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Quais domínios, subdomínios, APIs ou aplicativos estão explicitamente no escopo (in-scope)?</td>
+              </tr>
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">3. O que posso?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Quais tipos de teste são aceitos (ex.: usar conta de teste própria, PoC mínima, rate limit baixo)?</td>
+              </tr>
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">4. O que não posso?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Quais ativos e técnicas são proibidos (out-of-scope, força bruta, DoS, engenharia social)?</td>
+              </tr>
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">5. Como reportar?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Qual é o canal oficial de envio (plataforma, security.txt ou e-mail dedicado)?</td>
+              </tr>
+              <tr tabindex="0" role="checkbox" aria-checked="false" data-check-row class="etica-card hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">6. E se der errado?</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface align-top" data-design-text-token="body-md">Se causar impacto ou acessar dado inesperado, sei exatamente como parar e avisar na hora?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- (3) Tabela "Os três tipos de teste" (Laboratório, VDP, Bug bounty, Pentest) -->
+      <section id="tipos" aria-labelledby="tipos-de-teste" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat /etc/etica/modalidades.tsv</span>
+          <h2 id="tipos-de-teste" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Os três tipos de teste (e o laboratório)
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-lg">
+                  Modalidade
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale border-r border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-lg">
+                  Recompensa
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale" data-design-text-token="label-lg">
+                  Cuidado
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Laboratório</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Aprendizado e prática técnica sem risco.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Manter o alvo isolado na sua rede local (localhost / Docker).</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">VDP (Disclosure)</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Geralmente sem dinheiro (agradecimento / Hall of Fame).</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Seguir estritamente o canal de reporte e não divulgar antes da correção.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Bug bounty</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Financeira por impacto válido e inédito.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Respeitar escopo, severidade, contas de teste e limites de requisições.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Pentest</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Remuneração contratual por serviço.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Exige contrato formal, janela de horário definida e escopo assinado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- (4) Tabela "O que NÃO fazer" (6 linhas) -->
+      <section id="nao-fazer" aria-labelledby="o-que-nao-fazer" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat /etc/etica/proibicoes.conf</span>
+          <h2 id="o-que-nao-fazer" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            O que NÃO fazer
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-lg">
+                  Não fazer
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale border-r border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-lg">
+                  Risco
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale" data-design-text-token="label-lg">
+                  Alternativa
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">DoS / Flood</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Tira serviços do ar e gera prejuízo operacional real.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Limitar threads/requisições e testar disponibilidade só se autorizado.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Exfiltração</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Violação grave de privacidade, LGPD e art. 154-A.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Usar apenas dados da própria conta de teste ou ofuscar a PoC.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Phishing</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Engenharia social contra pessoas raramente entra no escopo.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Focar exclusivamente nos ativos técnicos descritos no programa.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Fora do escopo</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Desqualificação imediata e ausência de proteção legal (Safe Harbor).</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Conferir domínio, ambiente e regras antes de enviar cada request.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Exploração excessiva</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Pivoting ou persistência pode corromper produção.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Parar assim que comprovar a falha com a menor prova possível.</td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-label text-label-md text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="label-md">Publicação antes de avisar</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">Expõe usuários reais a ataques enquanto o bug segue aberto.</td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">Reportar em privado e só publicar após correção e autorização.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- (5) Regra de ouro do laboratório -->
+      <section id="regra-de-ouro" aria-labelledby="regra-de-ouro-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ echo $REGRA_DE_OURO</span>
+          <h2 id="regra-de-ouro-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Regra de ouro do laboratório
+          </h2>
+        </div>
+
+        <div tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-acid-bright p-gutter-lg md:p-gutter-xl rounded flex flex-col gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-acid-bright shrink-0" aria-hidden="true">shield</span>
+              <p class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">
+                Treine tudo primeiro na sua própria máquina.
+              </p>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </div>
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-lg">
+            Suba seus alvos em containers Docker locais (<code class="font-label text-label-md text-acid-bright">127.0.0.1</code>) para errar, quebrar requisições e entender cada cabeçalho HTTP sem afetar ninguém. Nunca aponte scanners automáticos para a internet aberta esperando achar algo &#34;por acaso&#34;.
+          </p>
+        </div>
+      </section>
+
+      <!-- (6) Condições de parada -->
+      <section id="parada" aria-labelledby="condicoes-de-parada" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ kill -STOP --condicoes</span>
+            <h2 id="condicoes-de-parada" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+              Condições de parada
+            </h2>
+          </div>
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Toque em cada card para confirmar]</span>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-mid flex items-start justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-on-alert-bg bg-light-surface dark:bg-dark-surface border border-alert-border rounded p-gutter-xs shrink-0" aria-hidden="true">stop_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">Apareceram dados reais de terceiros</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Feche a aba, não baixe tabelas nem salve capturas desnecessárias; documente apenas o mínimo necessário se estiver em programa autorizado.</span>
+              </div>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-mid flex items-start justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-on-alert-bg bg-light-surface dark:bg-dark-surface border border-alert-border rounded p-gutter-xs shrink-0" aria-hidden="true">stop_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">O serviço ficou lento ou retornou erro 500 em série</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Interrompa qualquer script ou fuzzer imediatamente para não derrubar o ambiente.</span>
+              </div>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-mid flex items-start justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-on-alert-bg bg-light-surface dark:bg-dark-surface border border-alert-border rounded p-gutter-xs shrink-0" aria-hidden="true">stop_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">Você saiu do domínio listado no escopo</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Redirecionamentos para terceiros (SaaS, CDNs, gateways) exigem parada imediata.</span>
+              </div>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-mid flex items-start justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-on-alert-bg bg-light-surface dark:bg-dark-surface border border-alert-border rounded p-gutter-xs shrink-0" aria-hidden="true">stop_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">Surgiu dúvida se o teste é permitido</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Na dúvida, não execute. Releia as regras do programa ou pergunte ao time responsável antes de prosseguir.</span>
+              </div>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- (7) Ferramentas não são estratégia -->
+      <section id="ferramentas" aria-labelledby="ferramentas-estrategia" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ man -k metodologia | head -n 5</span>
+          <h2 id="ferramentas-estrategia" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Ferramentas não são estratégia
+          </h2>
+        </div>
+
+        <div tabindex="0" role="button" aria-pressed="false" data-interactive-card class="etica-card p-gutter-lg md:p-gutter-xl rounded border-2 border-acid-mid bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-bright flex flex-col gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-acid-bright shrink-0" aria-hidden="true">psychology</span>
+              <span class="font-title text-headline-md text-acid-bright" data-design-text-token="headline-md">METODOLOGIA &gt; FERRAMENTA</span>
+            </div>
+            <span data-card-status class="shrink-0 font-label text-label-md text-acid-mid" data-design-text-token="label-md">[Confirmar]</span>
+          </div>
+          <p class="font-body text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="headline-lg-mobile">
+            Rodar dezenas de ferramentas automatizadas sem entender o alvo só gera ruído, bloqueio de IP e falsos positivos. As falhas mais valiosas — como quebra de controle de acesso (IDOR), falhas de lógica de negócio e permissões mal configuradas — exigem leitura humana, curiosidade metódica e compreensão de como a aplicação foi construída.
+          </p>
+          <p class="font-body text-headline-lg-mobile text-acid-pale text-pretty" data-design-text-token="headline-lg-mobile">
+            Use o proxy, o terminal e os scripts como lupa para o seu raciocínio, nunca como piloto automático.
+          </p>
+        </div>
+      </section>
+
+      <!-- (8) CTA Final -->
+      
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-md items-center text-center">
+        <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+          © 2026 Bug Hunter BR · Material educacional gratuito
+        </p>
+
+        <nav aria-label="Links do rodapé" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="../index.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Início]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Lab]</a>
+          <a href="../sobre/Sobre.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../download-pdf/DownloadPdf.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Download PDF]</a>
+        </nav>
+
+        <p class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+          <span>Feito com</span>
+          <span class="material-symbols-outlined text-title-lg text-acid-bright" aria-hidden="true">local_cafe</span>
+          <svg class="w-5 h-5 text-acid-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 10 14.5c1.5.8 3 .5 3.5-1L14 10h7l-.8 5.2c-.4 2.6-2.7 4.3-5.4 4.3-2.3 0-4-1.1-5.8-2.2L2.5 13.5Z"></path>
+            <path d="M17.5 7c0-1.5 1.5-2 1.5-3.5"></path>
+          </svg>
+          
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll('[data-interactive-card]');
+      const rows = document.querySelectorAll('[data-check-row]');
+      const counter = document.getElementById('escopo-counter');
+
+      function toggleCard(card) {
+        const active = card.getAttribute('aria-pressed') === 'true';
+        const next = !active;
+        card.setAttribute('aria-pressed', String(next));
+
+        const status = card.querySelector('[data-card-status]');
+        if (next) {
+          card.classList.add('border-acid-bright', 'bg-light-surface-container-high', 'dark:bg-dark-surface-container-high');
+          card.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant');
+          if (status) {
+            status.textContent = '[Confirmado]';
+            status.classList.remove('text-acid-mid');
+            status.classList.add('text-acid-bright');
+          }
+        } else {
+          card.classList.remove('border-acid-bright', 'bg-light-surface-container-high', 'dark:bg-dark-surface-container-high');
+          if (!card.classList.contains('border-acid-mid')) {
+            card.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant');
+          }
+          if (status) {
+            status.textContent = '[Confirmar]';
+            status.classList.remove('text-acid-bright');
+            status.classList.add('text-acid-mid');
+          }
+        }
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          toggleCard(card);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard(card);
+          }
+        });
+      });
+
+      function updateCounter() {
+        if (!counter) return;
+        const total = rows.length;
+        const checked = document.querySelectorAll('[data-check-row][aria-checked="true"]').length;
+        counter.textContent = checked === total
+          ? '[' + checked + '/' + total + ' confirmados · pronto para testar]'
+          : '[' + checked + '/' + total + ' confirmados · toque para marcar]';
+        counter.classList.toggle('text-acid-bright', checked === total);
+        counter.classList.toggle('text-acid-mid', checked !== total);
+      }
+
+      function toggleRow(row) {
+        const checked = row.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        row.setAttribute('aria-checked', String(next));
+        row.classList.toggle('bg-light-surface-container-high', next);
+        row.classList.toggle('dark:bg-dark-surface-container-high', next);
+        const firstCell = row.querySelector('td');
+        if (firstCell) {
+          if (next && !firstCell.dataset.originalText) {
+            firstCell.dataset.originalText = firstCell.textContent;
+          }
+          firstCell.textContent = next
+            ? '[OK] ' + (firstCell.dataset.originalText || firstCell.textContent)
+            : (firstCell.dataset.originalText || firstCell.textContent);
+        }
+        updateCounter();
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => toggleRow(row));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRow(row);
+          }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        if (icon) icon.textContent = open ? 'menu' : 'close';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (icon) icon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+</body></html>

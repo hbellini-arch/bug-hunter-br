@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre o Projeto | Bug Hunter BR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'acid-dark': '#3C3906',
+        'acid-olive': '#7A7A0D',
+        'acid-mid': '#B9B812',
+        'acid-bright': '#FFFE34',
+        'acid-pale': '#FFFF8D',
+        'telegram-bg': '#1D4ED8',
+        'on-telegram-bg': '#FFFFFF',
+        'alert-bg': '#450A0A',
+        'on-alert-bg': '#FECACA',
+        'alert-border': '#991B1B',
+        'light-primary': '#626200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B9B812',
+        'light-on-primary-container': '#1E1C00',
+        'light-secondary': '#616127',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E39B',
+        'light-on-secondary-container': '#1E1C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFADE',
+        'light-on-background': '#1E1C00',
+        'light-surface': '#FFFADE',
+        'light-surface-container-low': '#FDF6B1',
+        'light-surface-container': '#F7F0AC',
+        'light-surface-container-high': '#F1EBA7',
+        'light-on-surface': '#1E1C00',
+        'light-on-surface-variant': '#484834',
+        'light-outline': '#797862',
+        'light-outline-variant': '#CAC7AE',
+        'dark-primary': '#D5D435',
+        'dark-on-primary': '#1E1C00',
+        'dark-primary-container': '#B9B812',
+        'dark-on-primary-container': '#161400',
+        'dark-secondary': '#CCCA84',
+        'dark-on-secondary': '#1E1C00',
+        'dark-secondary-container': '#4C4B13',
+        'dark-on-secondary-container': '#EBE5A2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161400',
+        'dark-on-background': '#EBE5A2',
+        'dark-surface': '#161400',
+        'dark-surface-container-low': '#1E1C00',
+        'dark-surface-container': '#232000',
+        'dark-surface-container-high': '#2E2B00',
+        'dark-on-surface': '#EBE5A2',
+        'dark-on-surface-variant': '#CAC7AE',
+        'dark-outline': '#93927B',
+        'dark-outline-variant': '#484834',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Special Elite"', 'sans-serif'],
+        'headline': ['"Special Elite"', 'sans-serif'],
+        'title': ['"PT Mono"', 'sans-serif'],
+        'body': ['"Agdasima"', 'sans-serif'],
+        'label': ['"PT Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Agdasima&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Terminal Bar / Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../index.html" class="flex items-center gap-gutter-md min-w-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright rounded">
+          <div class="w-12 h-12 shrink-0 rounded border border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs flex items-center justify-center">
+            <pre aria-label="B em arte ANSI Shadow" class="font-bold select-none whitespace-pre leading-none tracking-normal text-[6px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗ 
+██╔══██╗
+██████╔╝
+██╔══██╗
+██████╔╝
+╚═════╝ </pre>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-lg text-acid-bright" data-design-text-token="title-lg">BUG_HUNTER_BR</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">~/guia-educacional/sobre</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden sm:flex items-center gap-gutter-lg">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="#topo" aria-current="page" class="font-label text-label-md text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" class="sm:hidden shrink-0 inline-flex items-center justify-center w-10 h-10 rounded border border-acid-mid bg-light-surface dark:bg-dark-surface text-acid-bright hover:border-acid-bright transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Navegação móvel" class="hidden sm:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm">
+          <a href="../download-pdf/DownloadPdf.html#download" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Guia]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Lab]</a>
+          <a href="../index.html#para-quem-e" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Para quem é]</a>
+          <a href="#topo" aria-current="page" class="font-label text-label-md py-gutter-xs text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Sobre]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-acid-bright transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">[Ética]</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="topo" class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+      <!-- Hero Terminal Banner -->
+      <section aria-labelledby="sobre-hero-title" class="border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-md rounded">
+        <div class="border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./quem-sou --resumo</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">AUTORIA &amp; PROPÓSITO</span>
+          </div>
+
+          <h1 id="sobre-hero-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Sobre o projeto Bug Hunter BR
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Um guia independente, gratuito e em português para quem quer aprender segurança ofensiva com método, laboratório local e responsabilidade.
+          </p>
+        </div>
+      </section>
+
+      <!-- (1) Quem está por trás -->
+      <section aria-labelledby="quem-esta-por-tras" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ whoami &amp;&amp; cat /home/hbellini/bio.txt</span>
+          <h2 id="quem-esta-por-tras" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Quem está por trás
+          </h2>
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-acid-mid bg-light-surface dark:bg-dark-surface font-label text-label-md text-acid-bright" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+              <span>hbellini</span>
+            </span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Autor &amp; mantenedor · Brasil</span>
+          </div>
+
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-lg">
+            Meu nome é <strong class="text-acid-bright font-normal">hbellini</strong>. Sou entusiasta e praticante de segurança da informação, apaixonado por entender como sistemas funcionam por baixo dos panos — e onde eles falham quando ninguém está olhando para os detalhes de lógica, permissão e configuração.
+          </p>
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-lg">
+            Organizei este material enquanto anotava minha própria trilha de estudos, erros de iniciante e checklists de laboratório. Em vez de deixar tudo trancado em notas pessoais, transformei em um guia direto para ajudar quem está começando no Brasil sem cair em atalhos perigosos.
+          </p>
+        </div>
+      </section>
+
+      <!-- (2) Por que este projeto existe -->
+      <section aria-labelledby="por-que-existe" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat /etc/projeto/motivo.md</span>
+          <h2 id="por-que-existe" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Por que este projeto existe
+          </h2>
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-lg">
+            Quem tenta aprender bug bounty no Brasil esbarra rápido em dois problemas: a maior parte da documentação técnica de qualidade está em inglês, e boa parte do conteúdo em português na internet oscila entre promessas de dinheiro rápido ou tutoriais soltos que pulam a base ética e legal.
+          </p>
+          <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty leading-relaxed" data-design-text-token="body-lg">
+            O Bug Hunter BR nasce para preencher essa lacuna com um material gratuito em PT-BR que respeita o iniciante: explica conceitos fundamentais, ensina a montar um laboratório seguro na própria máquina e deixa claro o limite entre pesquisa autorizada e crime cibernético.
+          </p>
+        </div>
+      </section>
+
+      <!-- (3) Tabela 2 colunas: O que este projeto É / NÃO É -->
+      <section aria-labelledby="o-que-e-nao-e" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ diff --side-by-side escopo.txt mito.txt</span>
+          <h2 id="o-que-e-nao-e" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            O que este projeto É / NÃO É
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high">
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-bright border-r border-light-outline-variant dark:border-dark-outline-variant w-1/2" data-design-text-token="label-lg">
+                  O que este projeto É
+                </th>
+                <th scope="col" class="p-gutter-md font-label text-label-lg text-acid-pale w-1/2" data-design-text-token="label-lg">
+                  O que este projeto NÃO É
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">
+                  Um guia educacional 100% gratuito e em português para iniciantes.
+                </td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">
+                  Um curso pago, mentoria comercial ou promessa de renda rápida.
+                </td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">
+                  Focado em laboratório local, leitura de escopo e prática autorizada.
+                </td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">
+                  Um manual de invasão ou incentivo para testar sites sem permissão.
+                </td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">
+                  Um mapa de fundamentos: HTTP, controle de acesso, recon e relatório.
+                </td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">
+                  Uma receita automática baseada em rodar scanner e esperar recompensa.
+                </td>
+              </tr>
+              <tr>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface border-r border-light-outline-variant dark:border-dark-outline-variant align-top" data-design-text-token="body-md">
+                  Material vivo mantido com transparência e feedback da comunidade.
+                </td>
+                <td class="p-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant align-top" data-design-text-token="body-md">
+                  Substituto para a documentação oficial ou regras de cada plataforma.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- (4) Como uso o que prego -->
+      
+
+      <!-- (5) Links de contato -->
+      <section aria-labelledby="links-contato" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ cat ~/.ssh/contatos.pub</span>
+          <h2 id="links-contato" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-bright text-balance" data-design-text-token="headline-lg">
+            Links e contato
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <a href="https://github.com/hbellini-arch" target="_blank" rel="noopener noreferrer" class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-bright transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-acid-bright" aria-hidden="true">code</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">GitHub</span>
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">github.com/hbellini-arch</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-acid-mid" aria-hidden="true">open_in_new</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/henrique-bellini-837a5243/" target="_blank" rel="noopener noreferrer" class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:border-acid-bright transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-acid-bright" aria-hidden="true">work</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-lg text-acid-pale" data-design-text-token="title-lg">LinkedIn</span>
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">henrique-bellini-837a5243</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-acid-mid" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Telegram QR Code Card -->
+        <article aria-labelledby="sobre-telegram-qr-title" class="border-2 border-acid-mid bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs md:p-gutter-sm rounded">
+          <div class="border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="w-full flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <span class="font-label text-label-md text-acid-mid" data-design-text-token="label-md">$ ./telegram --qr</span>
+              <span class="font-label text-label-md text-acid-bright" data-design-text-token="label-md">@BUG_HUNTER_BR</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-gutter-xl">
+              <div class="shrink-0 p-gutter-sm rounded border-2 border-acid-mid bg-dark-surface flex items-center justify-center">
+                <img src="../images/qr-telegram.png" alt="QR Code do grupo Telegram Bug Hunter BR" class="w-40 h-40 md:w-44 md:h-44 object-contain block">
+              </div>
+
+              <div class="flex-1 flex flex-col gap-gutter-md text-center sm:text-left">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 id="sobre-telegram-qr-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-acid-pale text-balance" data-design-text-token="headline-lg">
+                    Entre no grupo pelo QR Code
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                    Escaneie com a câmera do celular ou use o link direto para entrar na comunidade Bug Hunter BR no Telegram.
+                  </p>
+                </div>
+
+                <div>
+                  <a href="https://t.me/+0nDJK8PYeyw1ZmJh" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-acid-mid bg-light-surface-container dark:bg-dark-surface-container text-acid-bright font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-acid-bright hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acid-bright">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+                    <span data-design-text-token="label-md">Abrir grupo no Telegram</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Pixel Art Skull Emblem -->
+      <div class="flex justify-center">
+        <div class="w-36 h-36 md:w-44 md:h-44 flex items-center justify-center">
+          <img src="../images/caveira.png">
+        </div>
+      </div>
+    </main>
+
+    <!-- (6) Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-md items-center text-center">
+        <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+          © 2026 Bug Hunter BR · Material educacional gratuito
+        </p>
+
+        <nav aria-label="Links do rodapé" class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="../index.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Início]</a>
+          <a href="../lab/Lab.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Lab]</a>
+          <a href="../etica/Etica.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Ética]</a>
+          <a href="../download-pdf/DownloadPdf.html" class="font-label text-label-md text-acid-bright hover:underline" data-design-text-token="label-md">[Download PDF]</a>
+        </nav>
+
+        <p class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+          <span>Feito com</span>
+          <span class="material-symbols-outlined text-title-lg text-acid-bright" aria-hidden="true">local_cafe</span>
+          <svg class="w-5 h-5 text-acid-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 10 14.5c1.5.8 3 .5 3.5-1L14 10h7l-.8 5.2c-.4 2.6-2.7 4.3-5.4 4.3-2.3 0-4-1.1-5.8-2.2L2.5 13.5Z"></path>
+            <path d="M17.5 7c0-1.5 1.5-2 1.5-3.5"></path>
+          </svg>
+          
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      var icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = !nav.classList.contains('hidden');
+        nav.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+        if (icon) icon.textContent = open ? 'menu' : 'close';
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (icon) icon.textContent = 'menu';
+        });
+      });
+    })();
+  </script>
+</body></html>
