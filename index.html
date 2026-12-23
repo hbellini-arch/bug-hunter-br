@@ -181,17 +181,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 id="hero-title" class="sr-only">Bug Hunter Br (caçadores de recompensa)</h1>
           <div class="w-full flex flex-col items-center gap-gutter-md">
             <div class="relative w-full overflow-x-hidden border border-acid-mid bg-light-surface dark:bg-dark-surface px-gutter-sm md:px-gutter-md py-gutter-lg rounded flex items-center justify-center">
-              <pre aria-label="BUG HUNTER BR em arte ANSI Shadow estilo terminal" class="font-bold select-none whitespace-pre leading-none tracking-normal text-[3px] sm:text-[7.2px] md:text-[10.4px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗  ██╗  ██╗  ██████╗    ██╗  ██╗ ██╗  ██╗ ███╗   ██╗ ████████╗ ███████╗ ██████╗    ██████╗  ██████╗ 
+  <!-- Arte ASCII: só em tablet/desktop -->
+  <pre aria-label="BUG HUNTER BR em arte ANSI Shadow estilo terminal" class="hidden sm:block font-bold select-none whitespace-pre leading-none tracking-normal text-[7.2px] md:text-[10.4px] bg-gradient-to-r from-acid-mid via-acid-bright to-acid-mid bg-clip-text text-transparent" style="font-family: &#39;DejaVu Sans Mono&#39;, &#39;Noto Sans Mono&#39;, &#39;Liberation Mono&#39;, monospace; font-variant-ligatures: none;">██████╗  ██╗  ██╗  ██████╗    ██╗  ██╗ ██╗  ██╗ ███╗   ██╗ ████████╗ ███████╗ ██████╗    ██████╗  ██████╗ 
 ██╔══██╗ ██║  ██║ ██╔════╝    ██║  ██║ ██║  ██║ ████╗  ██║ ╚══██╔══╝ ██╔════╝ ██╔══██╗   ██╔══██╗ ██╔══██╗
 ██████╔╝ ██║  ██║ ██║  ███╗   ███████║ ██║  ██║ ██╔██╗ ██║    ██║    █████╗   ██████╔╝   ██████╔╝ ██████╔╝
 ██╔══██╗ ██║  ██║ ██║   ██║   ██╔══██║ ██║  ██║ ██║╚██╗██║    ██║    ██╔══╝   ██╔══██╗   ██╔══██╗ ██╔══██╗
 ██████╔╝ ╚█████╔╝ ╚██████╔╝   ██║  ██║ ╚█████╔╝ ██║ ╚████║    ██║    ███████╗ ██║  ██║   ██████╔╝ ██║  ██║
 ╚═════╝   ╚════╝   ╚═════╝    ╚═╝  ╚═╝  ╚════╝  ╚═╝  ╚═══╝    ╚═╝    ╚══════╝ ╚═╝  ╚═╝   ╚═════╝  ╚═╝  ╚═╝</pre>
-              <span class="absolute right-gutter-sm bottom-gutter-xs md:right-gutter-md md:bottom-gutter-sm font-label text-label-md text-acid-mid leading-none" data-design-text-token="label-md">v1.0</span>
-            </div>
-            <!-- COMPONENT: typography-display -->
-            <p data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-acid-bright text-balance max-w-3xl">Caçadores de Recompensa</p>
-          </div>
+  <!-- Nome simples: só no mobile -->
+  <p class="sm:hidden font-display text-headline-lg-mobile text-acid-bright text-center">BUG HUNTER BR</p>
+  <span class="absolute right-gutter-sm bottom-gutter-xs md:right-gutter-md md:bottom-gutter-sm font-label text-label-md text-acid-mid leading-none" data-design-text-token="label-md">v1.0</span>
+</div>
 
           <!-- Large Centered Skull Logo on Page Background -->
 <div class="w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
