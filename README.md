@@ -69,7 +69,9 @@ bug-hunter-br/
     ├── caveira.png
     ├── qr-pix.png
     └── qr-telegram.png
-    ```markdown
+```
+
+---
 
 ## 🚀 Rodando localmente
 
@@ -80,23 +82,37 @@ git clone https://github.com/hbellini-arch/bug-hunter-br.git
 cd bug-hunter-br
 python -m http.server 8000
 # abre http://localhost:8000
+```
 
-🛠️ Stack
-HTML5 semântico + acessibilidade (ARIA, aria-current, role="tablist")
-Tailwind CSS via CDN com config inline (dark mode por classe)
-JavaScript vanilla (zero frameworks)
-Netlify (deploy contínuo + headers de segurança)
-Google Drive (hospedagem dos PDFs)
+---
 
-🔒 Segurança
-Headers configurados no netlify.toml:
-Content-Security-Policy restritiva
-X-Frame-Options: DENY (anti-clickjacking)
-X-Content-Type-Options: nosniff
-Strict-Transport-Security (HSTS)
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy desabilitando APIs sensíveis
+## 🛠️ Stack
 
-📜 Licença
-MIT — use, estude, compartilhe. Não use para testar sistemas sem autorização.
-Feito com ☕ por hbellini · LinkedIn
+- **HTML5** semântico + acessibilidade (ARIA, `aria-current`, `role="tablist"`)
+- **Tailwind CSS** via CDN com config inline (dark mode por classe)
+- **JavaScript vanilla** (zero frameworks)
+- **Netlify** (deploy contínuo + headers de segurança)
+- **Google Drive** (hospedagem dos PDFs)
+
+---
+
+## 🔒 Segurança
+
+Headers configurados no `netlify.toml`:
+
+- `Content-Security-Policy` restritiva
+- `X-Frame-Options: DENY` (anti-clickjacking)
+- `X-Content-Type-Options: nosniff`
+- `Strict-Transport-Security` (HSTS)
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy` desabilitando APIs sensíveis
+
+---
+
+## 📜 Licença
+
+MIT — use, estude, compartilhe. **Não use para testar sistemas sem autorização.**
+
+---
+
+*Feito com ☕ por [hbellini](https://github.com/hbellini-arch) · [LinkedIn](https://www.linkedin.com/in/henrique-bellini-837a5243/)*
