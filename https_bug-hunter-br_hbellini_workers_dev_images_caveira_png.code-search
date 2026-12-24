@@ -1,0 +1,34 @@
+# Query: https://bug-hunter-br.hbellini.workers.dev/images/caveira.png
+# ContextLines: 1
+
+6 resultados - 6 arquivos
+
+404.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/">
+
+download.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/download.html">
+
+etica.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/etica.html">
+
+index.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/">
+
+lab.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/lab.html">
+
+sobre.html:
+  5    <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  6:   <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  7    <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/sobre.html">
