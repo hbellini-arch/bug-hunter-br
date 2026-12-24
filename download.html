@@ -1,6 +1,12 @@
 <!DOCTYPE html><html lang="pt-BR" class="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Baixar os 3 guias em PDF">
+  <meta property="og:description" content="Guia gratuito em PT-BR: do primeiro bug à prática segura de bug bounty. 3 volumes, laboratório interativo, ética hacker.">
+  <meta property="og:image" content="https://bug-hunter-br.hbellini.workers.dev/images/caveira.png">
+  <meta property="og:url" content="https://bug-hunter-br.hbellini.workers.dev/download.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Download do Guia PDF · Bug Hunter Br</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -283,6 +289,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
             </div>
+                    <!-- Botão de compartilhar -->
+        <div class="flex justify-center mt-gutter-md">
+          <button id="share-btn" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-acid-bright hover:border-acid-mid font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+            <span id="share-label" data-design-text-token="label-md">Compartilhar esta página</span>
+          </button>
+        </div>
 
             <div class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-sm text-left">
               <div class="flex flex-col gap-gutter-xs min-w-0">
@@ -429,6 +442,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           btn.setAttribute('aria-expanded', 'false');
           if (icon) icon.textContent = 'menu';
         });
+      });
+    })();
+  </script>
+    <script>
+    (function () {
+      var btn = document.getElementById('share-btn');
+      var label = document.getElementById('share-label');
+      if (!btn) return;
+      var shareData = {
+        title: 'Bug Hunter BR — Baixar guias',
+        text: 'Guia gratuito de bug bounty em PT-BR. 3 volumes + laboratório interativo.',
+        url: window.location.href
+      };
+      btn.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share(shareData).catch(function () {});
+        } else {
+          navigator.clipboard.writeText(shareData.url).then(function () {
+            var prev = label.textContent;
+            label.textContent = 'Link copiado!';
+            setTimeout(function () { label.textContent = prev; }, 2000);
+          });
+        }
       });
     })();
   </script>
